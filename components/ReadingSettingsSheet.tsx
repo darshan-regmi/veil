@@ -82,8 +82,8 @@ const ReadingSettingsSheet = memo(function ReadingSettingsSheet({
     setReaderMode,
   } = useReadingSettings();
 
-  const translateY = useRef(new Animated.Value(400)).current;
-  const overlayOpacity = useRef(new Animated.Value(0)).current;
+  const translateY = useMemo(() => new Animated.Value(400), []);
+  const overlayOpacity = useMemo(() => new Animated.Value(0), []);
 
   useEffect(() => {
     if (visible) {

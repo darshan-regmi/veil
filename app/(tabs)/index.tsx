@@ -155,11 +155,13 @@ export default function LibraryScreen() {
   }, [flashToast]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initial data load on mount
     initialLoad();
     autoRefreshTimerRef.current = setInterval(async () => {
       const result = await refreshPoemsFromNotion();
       if (result.source === "network" && result.poems.length > 0) {
         LayoutAnimation.configureNext(ANIMATION_CONFIG.layoutPreset);
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- interval callback, not render-synchronous
         setNotes(result.poems);
         setIsOffline(false);
       }

@@ -25,7 +25,7 @@ const ErrorView = memo(function ErrorView({
         <Feather name="alert-circle" size={DIMENSIONS.emptyIconSize} color={colors.error} />
         <View style={styles.rule} />
       </View>
-      <Text style={styles.title}>Couldn't load poems</Text>
+      <Text style={styles.title}>Couldn&apos;t load poems</Text>
       <Text style={styles.body}>{error}</Text>
       <Pressable
         style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}

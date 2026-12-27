@@ -150,11 +150,12 @@ const AboutSidebar = ({ visible, onClose, readingStats }: AboutSidebarProps) => 
 
   const [mountVisible, setMountVisible] = useState(visible);
 
-  const slideAnim = useRef(new Animated.Value(-SIDEBAR_WIDTH)).current;
-  const opacityAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useMemo(() => new Animated.Value(-SIDEBAR_WIDTH), []);
+  const opacityAnim = useMemo(() => new Animated.Value(0), []);
 
   useEffect(() => {
     if (visible) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps the modal mounted while it animates out
       setMountVisible(true);
       slideAnim.setValue(-SIDEBAR_WIDTH);
       opacityAnim.setValue(0);
@@ -264,7 +265,7 @@ const AboutSidebar = ({ visible, onClose, readingStats }: AboutSidebarProps) => 
             <Text style={styles.sectionEyebrow}>APPEARANCE</Text>
             <ThemePicker scheme={scheme} setScheme={setScheme} styles={styles} />
             <Text style={styles.appearanceHint}>
-              Auto follows your device's light/dark setting.
+              Auto follows your device&apos;s light/dark setting.
             </Text>
 
             <Text style={styles.sectionEyebrow}>BIO</Text>

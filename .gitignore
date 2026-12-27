@@ -1,8 +1,8 @@
 # ─── Dependencies ──────────────────────────────────────────────
 node_modules/
 
-# Lockfiles from other package managers (this project uses npm)
-pnpm-lock.yaml
+# Lockfiles from other package managers (this project uses pnpm)
+package-lock.json
 yarn.lock
 
 # ─── Expo / React Native ───────────────────────────────────────

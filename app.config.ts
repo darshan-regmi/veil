@@ -8,7 +8,7 @@ const config: ExpoConfig = {
   icon: "./assets/images/icon.png",
   scheme: "veil",
   userInterfaceStyle: "light",
-  platforms: ["ios", "android"],
+  platforms: ["ios", "android", "web"],
   updates: {
     enabled: true,
     checkAutomatically: "ON_LOAD",

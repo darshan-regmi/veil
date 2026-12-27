@@ -131,14 +131,14 @@ export default function PoemDetailScreen() {
   const [settingsVisible, setSettingsVisible] = useState(false);
   const [chromeVisible, setChromeVisible] = useState(true);
   const [shareGenerating, setShareGenerating] = useState(false);
-  const chromeOpacity = useRef(new Animated.Value(1)).current;
+  const chromeOpacity = useMemo(() => new Animated.Value(1), []);
 
   const shareCardRef = useRef<View>(null);
   const shareCardLaidOutRef = useRef(false);
 
   // "Read" gate refs — kept in refs so polling interval reads fresh values
   // without re-subscribing on every scroll event.
-  const screenOpenedAtRef = useRef<number>(Date.now());
+  const screenOpenedAtRef = useRef<number>(0);
   const scrollPctRef = useRef(0);
   const hasMarkedReadRef = useRef(false);
 
