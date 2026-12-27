@@ -37,9 +37,9 @@ git branch -f main origin/main
 Node.js 20+, npm and Expo Go (or a simulator).
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env    # set EXPO_PUBLIC_NOTION_TOKEN and EXPO_PUBLIC_NOTION_DATABASE_ID
-npm run dev
+pnpm run dev
 ```
 
 ## Checks
@@ -47,7 +47,7 @@ npm run dev
 Run these before opening a PR:
 
 ```bash
-npm run lint
+pnpm run lint
 ```
 
 ## Commit style
