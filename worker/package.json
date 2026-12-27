@@ -1,0 +1,13 @@
+{
+  "name": "veil-push-worker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.7.2"
+  },
+  "packageManager": "pnpm@12.15.0"
+}
